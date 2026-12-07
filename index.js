@@ -20,7 +20,8 @@ const app = express();
 
 // Middlewares
 app.use(cors());
-app.use(helmet());
+// helmet : autoriser le frontend (port 3000) a afficher les images du dossier uploads
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(compression());
 app.use(express.json());
 // rendre les images du dossier uploads accessibles
